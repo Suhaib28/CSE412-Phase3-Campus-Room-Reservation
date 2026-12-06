@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Room Reservation</title>
+</head>
+<body>
+    <h1>Campus Room Reservation</h1>
+
+    <h2>Available Rooms</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th><th>Building</th><th>Room</th><th>Capacity</th>
+            <th>Type</th><th>Date</th><th>Time</th>
+        </tr>
+        {% for s in slots %}
+        <tr>
+            <td>{{ s[0] }}</td><td>{{ s[1] }}</td><td>{{ s[2] }}</td>
+            <td>{{ s[3] }}</td><td>{{ s[4] }}</td><td>{{ s[5] }}</td>
+            <td>{{ s[6] }} - {{ s[7] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Make Reservation</h2>
+    <form action="/reserve" method="post">
+        User ID: <input name="user_id" required>
+        Slot ID: <input name="slot_id" required>
+        Purpose: <input name="purpose">
+        <button type="submit">Reserve</button>
+    </form>
+
+    <h2>Reservations</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th><th>User</th><th>Building</th><th>Room</th>
+            <th>Date</th><th>Time</th><th>Status</th><th>Purpose</th><th>Action</th>
+        </tr>
+        {% for r in reservations %}
+        <tr>
+            <td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td>
+            <td>{{ r[3] }}</td><td>{{ r[4] }}</td><td>{{ r[5] }}</td>
+            <td>{{ r[6] }}</td><td>{{ r[7] }}</td>
+            <td>
+                {% if r[6] == 'CONFIRMED' %}
+                <form action="/cancel/{{ r[0] }}" method="post">
+                    <button type="submit">Cancel</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
